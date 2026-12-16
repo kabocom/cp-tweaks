@@ -6,10 +6,12 @@
 
 const stripAlignment = (html) => {
     const internal = html.includes('data-pm-slice')
-    const doc = new DOMParser().parseFromString(html, 'text/html')
+    // a template keeps bare table rows and cells, a full document parser would drop them
+    const template = document.createElement('template')
+    template.innerHTML = html
     const selector = internal ? 'td, th' : '*'
 
-    doc.body.querySelectorAll(selector).forEach((el) => {
+    template.content.querySelectorAll(selector).forEach((el) => {
         el.removeAttribute('align')
         if (el.style && el.style.textAlign) {
             el.style.removeProperty('text-align')
@@ -17,7 +19,7 @@ const stripAlignment = (html) => {
         }
     })
 
-    return doc.body.innerHTML
+    return template.innerHTML
 }
 
 Statamic.booting(() => {
