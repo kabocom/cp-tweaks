@@ -1,0 +1,29 @@
+{
+    "name": "kabocom/cp-tweaks",
+    "description": "Control panel adjustments for kabocom Statamic sites: Bard paste cleanup and editor styles",
+    "type": "statamic-addon",
+    "autoload": {
+        "psr-4": {
+            "Kabocom\\CpTweaks\\": "src"
+        }
+    },
+    "require": {
+        "statamic/cms": "^6.0"
+    },
+    "extra": {
+        "statamic": {
+            "name": "CP Tweaks",
+            "description": "Control panel adjustments for kabocom Statamic sites"
+        },
+        "laravel": {
+            "providers": [
+                "Kabocom\\CpTweaks\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "license": [
+        "MIT"
+    ]
+}

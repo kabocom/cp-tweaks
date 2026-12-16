@@ -1,0 +1,8 @@
+/* Bard: headings lighter than bold, so bold text inside a heading is visible */
+.bard-content :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 500;
+}
+
+.bard-content :is(h1, h2, h3, h4, h5, h6) :is(strong, b) {
+    font-weight: 800;
+}
